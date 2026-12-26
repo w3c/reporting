@@ -516,7 +516,8 @@ spec: STRUCTURED-FIELDS; urlPrefix: https://www.rfc-editor.org/rfc/rfc8941.html#
       1.  If |scope| is an object implementing {{WindowOrWorkerGlobalScope}},
           then execute [[#notify-observers]] with |scope| and |report|.
 
-  1. Append |report| to |context|'s [=reports=].
+  1. Append |report| to |context|'s [=relevant global object=]'s
+     [=WindowOrWorkerGlobalScope/reports=] list.
 
   <h3 id="report-delivery">Report Delivery</h3>
 
@@ -895,8 +896,8 @@ typedef sequence&lt;Report> ReportList;
       period of time (perhaps ~2 days?)
 
   For any <a for="/">reports</a> that are discarded, these <a>reports</a> should
-  also be removed from the <a>report buffer</a> of any <a>reporting
-  observer</a>.
+  also be removed from any [=WindowOrWorkerGlobalScope/report buffer=] in which
+  they appear.
 </section>
 
 <section class="non-normative">
