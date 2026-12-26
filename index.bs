@@ -573,12 +573,14 @@ spec: STRUCTURED-FIELDS; urlPrefix: https://www.rfc-editor.org/rfc/rfc8941.html#
 
               1.  Increment |endpoint|'s {{endpoint/failures}}.
 
-          3.  If |result| is "`Remove Endpoint`":
+          3.  If |result| is "`Success`", set |endpoint|'s {{endpoint/failures}} to 0.
+
+          4.  If |result| is "`Remove Endpoint`":
 
               1.  Remove |endpoint| from |context|'s
                   [=WindowOrWorkerGlobalScope/endpoints=] list.
 
-          4.  Remove each <a>report</a> from |reports|.
+          5.  Remove each <a>report</a> from |reports|.
 
           ISSUE: We don't specify any retry mechanism here for failed reports.
           We may want to add one here, or provide some indication that the
