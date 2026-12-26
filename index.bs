@@ -450,7 +450,7 @@ spec: STRUCTURED-FIELDS; urlPrefix: https://www.rfc-editor.org/rfc/rfc8941.html#
   Given a <a>response</a> (|response|), this algorithm extracts and returns a
   list of <a for="/">endpoints</a>.
 
-  1.  Abort these steps if |response|'s <a for="response" attribute>HTTPS
+  1.  Return an empty list if |response|'s <a for="response" attribute>HTTPS
       state</a> is not "`modern`", and the <a lt="origin of a url">origin</a>
       of |response|'s <a for="response" attribute>url</a> is not <a>potentially
       trustworthy</a>.
@@ -459,7 +459,7 @@ spec: STRUCTURED-FIELDS; urlPrefix: https://www.rfc-editor.org/rfc/rfc8941.html#
       value=] given "Reporting-Endpoints" and "dictionary" from |response|'s <a
       for="response" attribute>header list</a>.
 
-  3.  If |parsed header| is null, abort these steps.
+  3.  If |parsed header| is null, return an empty list.
 
   4.  Let |endpoints| be an empty list.
 
