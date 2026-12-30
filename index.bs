@@ -765,7 +765,7 @@ typedef sequence&lt;Report> ReportList;
   The <dfn method for=ReportingObserver><code>observe()</code></dfn>
   method, when invoked, must run these steps:
 
-  1. Let |global| be the be the [=relevant global object=] of <a>this</a>.
+  1. Let |global| be the [=relevant global object=] of <a>this</a>.
 
   2. Append <a>this</a> to the |global|'s <a>registered reporting
      observer list</a>.
